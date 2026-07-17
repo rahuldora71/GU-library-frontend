@@ -1,0 +1,14 @@
+/* Structural Layout Matrix Extensions for Staff Inventory Sub-Panels */
+
+.staff-books {
+  display: grid;
+  gap: 24px;
+}
+
+.cover-field {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cover-field:active {
+  transform: scale(0.98);
+}
