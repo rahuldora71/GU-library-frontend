@@ -1,0 +1,77 @@
+{
+  "info": {"_postman_id":"99752103-26dd-4b6c-98c7-10d8218e7b0a","name":"GU LibraryOS API","description":"Complete Postman collection for the GU Library Management System. Set baseUrl to local or deployed backend, then login and use the saved accessToken.","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"https://gu-library-backend.onrender.com"},{"key":"accessToken","value":""},{"key":"userId","value":""},{"key":"bookId","value":""},{"key":"issueId","value":""},{"key":"reservationId","value":""},{"key":"fineId","value":""},{"key":"resourceId","value":""}],
+  "auth":{"type":"bearer","bearer":[{"key":"token","value":"{{accessToken}}","type":"string"}]},
+  "item":[
+    {"name":"Health","item":[{"name":"Health check","request":{"method":"GET","auth":{"type":"noauth"},"url":"{{baseUrl}}/"}}]},
+    {"name":"Authentication","item":[
+      {"name":"Register","request":{"method":"POST","auth":{"type":"noauth"},"header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"fullName\": \"Test Student\",\n  \"email\": \"student@example.com\",\n  \"password\": \"Student@123\",\n  \"role\": \"STUDENT\",\n  \"membershipId\": \"STU001\",\n  \"phone\": \"9999999999\"\n}"},"url":"{{baseUrl}}/api/auth/register"},"event":[{"listen":"test","script":{"exec":["const d=pm.response.json().data;","if(d?.accessToken) pm.collectionVariables.set('accessToken',d.accessToken);","if(d?.user?.userId) pm.collectionVariables.set('userId',d.user.userId);"]}}]},
+      {"name":"Login","request":{"method":"POST","auth":{"type":"noauth"},"header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"student@example.com\",\n  \"password\": \"Student@123\"\n}"},"url":"{{baseUrl}}/api/auth/login"},"event":[{"listen":"test","script":{"exec":["const d=pm.response.json().data;","if(d?.accessToken) pm.collectionVariables.set('accessToken',d.accessToken);","if(d?.user?.userId) pm.collectionVariables.set('userId',d.user.userId);"]}}]},
+      {"name":"Refresh access token","request":{"method":"POST","auth":{"type":"noauth"},"header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{}"},"url":"{{baseUrl}}/api/auth/refresh-token"}},
+      {"name":"Current user","request":{"method":"GET","url":"{{baseUrl}}/api/auth/me"}},
+      {"name":"Change password","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"currentPassword\": \"Student@123\",\n  \"newPassword\": \"Student@1234\"\n}"},"url":"{{baseUrl}}/api/auth/change-password"}},
+      {"name":"Logout","request":{"method":"POST","url":"{{baseUrl}}/api/auth/logout"}}
+    ]},
+    {"name":"Books - Public","item":[
+      {"name":"List books","request":{"method":"GET","auth":{"type":"noauth"},"url":"{{baseUrl}}/api/books?subject=Software%20Engineering&status=AVAILABLE&sort=newest&page=1&limit=20"}},
+      {"name":"Search books","request":{"method":"GET","auth":{"type":"noauth"},"url":"{{baseUrl}}/api/books/search?keyword=clean%20code"}},
+      {"name":"Get book by ID","request":{"method":"GET","auth":{"type":"noauth"},"url":"{{baseUrl}}/api/books/{{bookId}}"}},
+      {"name":"Recommendations","request":{"method":"GET","auth":{"type":"noauth"},"url":"{{baseUrl}}/api/books/recommendations/{{userId}}"}}
+    ]},
+    {"name":"Books - Staff","item":[
+      {"name":"Create book","request":{"method":"POST","body":{"mode":"formdata","formdata":[{"key":"title","value":"Clean Architecture","type":"text"},{"key":"author","value":"Robert C. Martin","type":"text"},{"key":"isbn","value":"9780134494166","type":"text"},{"key":"subject","value":"Software Engineering","type":"text"},{"key":"edition","value":"1st Edition","type":"text"},{"key":"publisher","value":"Prentice Hall","type":"text"},{"key":"totalCopies","value":"5","type":"text"},{"key":"availableCopies","value":"5","type":"text"},{"key":"shelfLocation","value":"A-02-Rack-05","type":"text"},{"key":"coverImage","type":"file","src":""}]},"url":"{{baseUrl}}/api/books"}},
+      {"name":"Update book","request":{"method":"PATCH","body":{"mode":"formdata","formdata":[{"key":"title","value":"Clean Architecture - Revised","type":"text"},{"key":"coverImage","type":"file","src":""}]},"url":"{{baseUrl}}/api/books/{{bookId}}"}},
+      {"name":"Increase copies","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"quantity\":2}"},"url":"{{baseUrl}}/api/books/{{bookId}}/increase"}},
+      {"name":"Decrease copies","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"quantity\":1}"},"url":"{{baseUrl}}/api/books/{{bookId}}/decrease"}},
+      {"name":"Delete book (Admin)","request":{"method":"DELETE","url":"{{baseUrl}}/api/books/{{bookId}}"}}
+    ]},
+    {"name":"Users","item":[
+      {"name":"My profile","request":{"method":"GET","url":"{{baseUrl}}/api/users/profile"}},
+      {"name":"Update my profile","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"fullName\":\"Test Student\",\"phone\":\"9999999999\",\"avatar\":\"https://example.com/avatar.png\"}"},"url":"{{baseUrl}}/api/users/profile"}},
+      {"name":"List users (Admin)","request":{"method":"GET","url":"{{baseUrl}}/api/users"}},
+      {"name":"Get user","request":{"method":"GET","url":"{{baseUrl}}/api/users/{{userId}}"}},
+      {"name":"Update user status (Admin)","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"isActive\":true}"},"url":"{{baseUrl}}/api/users/{{userId}}/status"}},
+      {"name":"Delete user (Admin)","request":{"method":"DELETE","url":"{{baseUrl}}/api/users/{{userId}}"}}
+    ]},
+    {"name":"Issues","item":[
+      {"name":"Issue book","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"memberId\":\"{{userId}}\",\"bookId\":\"{{bookId}}\"}"},"url":"{{baseUrl}}/api/issues"}},
+      {"name":"Return book","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"condition\":\"GOOD\",\"remarks\":\"Returned at front desk\"}"},"url":"{{baseUrl}}/api/issues/{{issueId}}/return"}},
+      {"name":"List issues","request":{"method":"GET","url":"{{baseUrl}}/api/issues"}},
+      {"name":"Overdue issues","request":{"method":"GET","url":"{{baseUrl}}/api/issues/overdue"}},
+      {"name":"Member issue history","request":{"method":"GET","url":"{{baseUrl}}/api/issues/member/{{userId}}"}},
+      {"name":"Get issue","request":{"method":"GET","url":"{{baseUrl}}/api/issues/{{issueId}}"}}
+    ]},
+    {"name":"Reservations","item":[
+      {"name":"Reserve current-user by book","request":{"method":"POST","url":"{{baseUrl}}/api/reservations/{{bookId}}"}},
+      {"name":"Create reservation","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"memberId\":\"{{userId}}\",\"bookId\":\"{{bookId}}\"}"},"url":"{{baseUrl}}/api/reservations"}},
+      {"name":"List reservations","request":{"method":"GET","url":"{{baseUrl}}/api/reservations"}},
+      {"name":"Pending reservations","request":{"method":"GET","url":"{{baseUrl}}/api/reservations/pending"}},
+      {"name":"Expired reservations","request":{"method":"GET","url":"{{baseUrl}}/api/reservations/expired"}},
+      {"name":"Member reservations","request":{"method":"GET","url":"{{baseUrl}}/api/reservations/member/{{userId}}"}},
+      {"name":"Get reservation","request":{"method":"GET","url":"{{baseUrl}}/api/reservations/{{reservationId}}"}},
+      {"name":"Update status","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"status\":\"READY_FOR_PICKUP\"}"},"url":"{{baseUrl}}/api/reservations/{{reservationId}}/status"}},
+      {"name":"Cancel reservation","request":{"method":"PATCH","url":"{{baseUrl}}/api/reservations/{{reservationId}}/cancel"}},
+      {"name":"Delete reservation (Admin)","request":{"method":"DELETE","url":"{{baseUrl}}/api/reservations/{{reservationId}}"}}
+    ]},
+    {"name":"Fines","item":[
+      {"name":"Create fine","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"issueId\":\"{{issueId}}\"}"},"url":"{{baseUrl}}/api/fines"}},
+      {"name":"List fines","request":{"method":"GET","url":"{{baseUrl}}/api/fines"}},
+      {"name":"Unpaid fines","request":{"method":"GET","url":"{{baseUrl}}/api/fines/unpaid"}},
+      {"name":"Paid fines","request":{"method":"GET","url":"{{baseUrl}}/api/fines/paid"}},
+      {"name":"Member fines","request":{"method":"GET","url":"{{baseUrl}}/api/fines/member/{{userId}}"}},
+      {"name":"Get fine","request":{"method":"GET","url":"{{baseUrl}}/api/fines/{{fineId}}"}},
+      {"name":"Pay fine","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"paymentMethod\":\"UPI\",\"transactionId\":\"TXN123456\",\"remarks\":\"Paid at library counter\"}"},"url":"{{baseUrl}}/api/fines/{{fineId}}/pay"}},
+      {"name":"Delete fine (Admin)","request":{"method":"DELETE","url":"{{baseUrl}}/api/fines/{{fineId}}"}}
+    ]},
+    {"name":"E-Resources","item":[
+      {"name":"List resources","request":{"method":"GET","auth":{"type":"noauth"},"url":"{{baseUrl}}/api/resources"}},
+      {"name":"Search resources","request":{"method":"GET","auth":{"type":"noauth"},"url":"{{baseUrl}}/api/resources/search?keyword=notes"}},
+      {"name":"Get resource","request":{"method":"GET","auth":{"type":"noauth"},"url":"{{baseUrl}}/api/resources/{{resourceId}}"}},
+      {"name":"Download resource","request":{"method":"GET","auth":{"type":"noauth"},"url":"{{baseUrl}}/api/resources/{{resourceId}}/download"}},
+      {"name":"Create resource","request":{"method":"POST","body":{"mode":"formdata","formdata":[{"key":"title","value":"Operating Systems Notes","type":"text"},{"key":"category","value":"NOTES","type":"text"},{"key":"description","value":"Semester notes","type":"text"},{"key":"visibility","value":"PUBLIC","type":"text"},{"key":"file","type":"file","src":""}]},"url":"{{baseUrl}}/api/resources"}},
+      {"name":"Update resource","request":{"method":"PATCH","body":{"mode":"formdata","formdata":[{"key":"title","value":"Updated title","type":"text"},{"key":"file","type":"file","src":""}]},"url":"{{baseUrl}}/api/resources/{{resourceId}}"}},
+      {"name":"Delete resource (Admin)","request":{"method":"DELETE","url":"{{baseUrl}}/api/resources/{{resourceId}}"}}
+    ]},
+    {"name":"Reports","item":[{"name":"Top borrowed books","request":{"method":"GET","url":"{{baseUrl}}/api/reports/top-books?limit=10"}},{"name":"Dashboard summary","request":{"method":"GET","url":"{{baseUrl}}/api/reports/summary"}}]}
+  ]
+}
