@@ -1,0 +1,20 @@
+/* Presentation layer layout modifications for e-resource viewports */
+
+.resources-page {
+  min-height: 100vh;
+}
+
+.reader-overlay {
+  animation: modalFade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

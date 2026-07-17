@@ -1,0 +1,37 @@
+/* .student-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.student-tabs{display:flex;gap:8px;border-bottom:1px solid #e5ebf3;margin-bottom:18px;overflow:auto}.student-tabs button{border:0;background:none;padding:11px 13px;color:#687a92;font-weight:bold;white-space:nowrap}.student-tabs .active{color:#0e9fa8;border-bottom:3px solid #0eabb2}.student-card{background:#fff;border:1px solid #e5ebf3;border-radius:12px;padding:21px}.student-card h2{margin:0 0 12px;color:#16345a;font-size:19px}.student-row{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #edf1f5;padding:14px 0}.student-row b,.student-row small{display:block}.student-row b{font-size:14px;color:#203b5f}.student-row small{font-size:12px;color:#75869b;margin-top:4px}.student-row button{border:1px solid #e07b7b;background:#fff;color:#c45555;border-radius:6px;padding:8px;font-size:11px;font-weight:bold}.student-row strong{font-size:12px}.student-row .good,.student-row .paid{color:#33845b}.student-row .due{color:#c55050}.student-notice{background:#e4f7f5;color:#18746e;padding:10px;border-radius:7px;font-size:13px}@media(max-width:850px){.student-stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.student-stats{grid-template-columns:1fr}.student-row{align-items:flex-start;flex-direction:column}} */
+/* Custom resets & specific styling layers for clean execution */
+
+.student-stats {
+  display: grid;
+  gap: 16px;
+}
+
+.student-tabs {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Clear system scrollbars from the horizontal navigation tab layout bar */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.student-notice {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
